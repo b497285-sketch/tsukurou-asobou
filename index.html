@@ -7,7 +7,7 @@
 <title>つくろう あそぼう</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-html,body{margin:0;height:100%;overflow:hidden;font-family:"Hiragino Maru Gothic ProN","Apple SD Gothic Neo","Noto Sans KR",sans-serif;touch-action:none;overscroll-behavior:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;touch-action:none;overscroll-behavior:none}
 body{background:#ffe9a8;color:#3b3350}
 .scr{position:fixed;inset:0;overflow:hidden}
 .hide{display:none!important}
@@ -22,20 +22,20 @@ body{background:#ffe9a8;color:#3b3350}
 #homeBtn{left:10px}#muteBtn{right:10px}
 .bar{position:absolute;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#ffffffd9;display:flex;flex-direction:column;gap:6px;align-items:center;border-radius:24px 24px 0 0;z-index:5}
 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.btn{min-width:48px;height:48px;border:0;border-radius:24px;background:#fff;font-size:26px;box-shadow:0 3px 0 #0003;padding:0 10px}
+.btn{min-width:56px;height:56px;border:0;border-radius:24px;background:#fff;font-size:26px;box-shadow:0 3px 0 #0003;padding:0 10px}
 .btn:active{transform:translateY(2px)}
 .btn.on{outline:4px solid #ff8a3d}
-.dot{width:32px;height:32px;border-radius:50%;border:0;box-shadow:0 0 0 3px #fff,0 3px 0 3px #0002;margin:2px}
+.dot{width:50px;height:50px;border-radius:50%;border:0;box-shadow:0 0 0 3px #fff,0 3px 0 3px #0002;margin:2px}
 #colors{gap:0}
 #tray,#tray2{gap:3px}
-#tray .btn,#tray2 .btn{min-width:42px;height:46px;font-size:23px;padding:0 4px}
+#tray .btn,#tray2 .btn{min-width:50px;height:54px;font-size:26px;padding:0 4px}
 .dot.on{box-shadow:0 0 0 3px #fff,0 0 0 7px #333}
 .dot.rb{background:conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)}
 #cv{position:absolute;inset:0;touch-action:none}
 #sfield{position:absolute;inset:0;touch-action:none}
 .st{position:absolute;line-height:1;transform:translate(-50%,-50%);animation:pop .25s;filter:drop-shadow(0 4px 3px #0003);touch-action:none}
 @keyframes pop{from{transform:translate(-50%,-50%) scale(.2)}70%{transform:translate(-50%,-50%) scale(1.25)}}
-#pads{position:absolute;top:calc(76px + env(safe-area-inset-top));left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:10px}
+#pads{position:absolute;top:calc(76px + env(safe-area-inset-top));left:10px;right:10px;bottom:calc(96px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:10px}
 .pad{border:0;border-radius:28px;font-size:min(16vw,72px);box-shadow:0 6px 0 #0003;touch-action:none;transition:transform .08s}
 .pad.hit{transform:scale(.93);filter:brightness(1.2)}
 .note{position:fixed;pointer-events:none;font-size:30px;font-weight:bold;color:#fff;animation:fl 1s forwards;z-index:9;text-shadow:0 2px 0 #0004}
@@ -48,13 +48,13 @@ body{background:#ffe9a8;color:#3b3350}
 .big{font-size:38px;min-width:90px;height:60px;border-radius:30px}
 #rest{position:fixed;inset:0;z-index:50;background:#283593ee;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-size:30px;font-weight:bold}
 #rest div{font-size:90px}
-.bar .row.sm .btn{min-width:42px;height:46px;font-size:22px;padding:0 4px}
-#cwrap{position:absolute;top:calc(76px + env(safe-area-inset-top));bottom:calc(138px + env(safe-area-inset-bottom));left:0;right:0;display:flex;align-items:center;justify-content:center;touch-action:none}
-#cwrap svg{aspect-ratio:1/1;height:auto;width:min(96vw,calc(100vh - 214px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 6px 0 #0002;display:none;touch-action:none}
+.bar .row.sm .btn{min-width:52px;height:54px;font-size:24px;padding:0 4px}
+#cwrap{position:absolute;top:calc(76px + env(safe-area-inset-top));bottom:calc(178px + env(safe-area-inset-bottom));left:0;right:0;display:flex;align-items:center;justify-content:center;touch-action:none}
+#cwrap svg{aspect-ratio:1/1;height:auto;width:min(96vw,calc(100vh - 254px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 6px 0 #0002;display:none;touch-action:none}
 #cwrap svg.cur{display:block}
 .r{fill:#fff;stroke:#444;stroke-width:4;stroke-linejoin:round;cursor:pointer}
 .n{pointer-events:none}
-#bfield{position:absolute;top:calc(76px + env(safe-area-inset-top));bottom:calc(138px + env(safe-area-inset-bottom));left:0;right:0;display:flex;align-items:flex-end;justify-content:center;touch-action:none}
+#bfield{position:absolute;top:calc(76px + env(safe-area-inset-top));bottom:calc(178px + env(safe-area-inset-bottom));left:0;right:0;display:flex;align-items:flex-end;justify-content:center;touch-action:none}
 #bboard{position:relative;background:#ffffff80;border-radius:14px;border-bottom:6px solid #8d6e63;touch-action:none}
 .blk{position:absolute;transition:top .35s cubic-bezier(.3,1.3,.5,1);box-shadow:inset 0 -6px 0 #0003,0 2px 3px #0003}
 .blk.s0{border-radius:10px}.blk.s1{border-radius:50%}
@@ -66,7 +66,7 @@ body{background:#ffe9a8;color:#3b3350}
 @keyframes bump2{50%{transform:scale(1.3)}}
 #bowl{width:min(62vw,260px);height:min(62vw,260px);flex:none;border-radius:50%;background:#e8f4ff;border:10px solid #fff;box-shadow:0 8px 0 #0002,inset 0 -14px 20px #0002;transition:background .6s}
 #swrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:92vw;min-height:36px}
-.sw{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 3px 0 3px #0002;margin:3px}
+.sw{width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 3px 0 3px #0002;margin:3px}
 .tube{width:60px;height:60px;border-radius:22px;border:0;font-size:32px;box-shadow:0 5px 0 #0003;color:#fff}
 .tube:active{transform:translateY(3px)}
 .drop{position:fixed;width:36px;height:36px;border-radius:50%;z-index:30;pointer-events:none;box-shadow:0 0 0 2px #0002;transition:transform .5s ease-in,opacity .5s}
@@ -85,7 +85,7 @@ body{background:#ffe9a8;color:#3b3350}
 .hold{border:0;border-radius:50%;background:#fffd;box-shadow:0 3px 0 #0002}
 .hold.holding{animation:holdp 2s linear forwards}
 @keyframes holdp{from{box-shadow:0 0 0 0 #ff8a3d}to{box-shadow:0 0 0 14px #ff8a3d}}
-#parentBtn{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:46px;height:46px;font-size:22px;opacity:.75;z-index:20}
+#parentBtn{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:56px;height:56px;font-size:26px;opacity:.85;z-index:20}
 #limit{position:fixed;inset:0;z-index:60;background:#1a237ef2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;font-size:30px;font-weight:bold}
 #limit div{font-size:90px}
 #limit small{font-size:14px;font-weight:normal;opacity:.8}
@@ -107,7 +107,7 @@ body{background:#ffe9a8;color:#3b3350}
 .pcard{background:#fff;border-radius:18px;padding:12px 14px;margin:10px 0;box-shadow:0 3px 0 #0002}
 .pcard p{margin:4px 0}.pcard b{display:block;color:#b45309}
 .prow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
-.pbtn{border:0;border-radius:18px;padding:8px 14px;background:#eee;font-size:15px}.pbtn.on{background:#ff8a3d;color:#fff}
+.pbtn{border:0;border-radius:18px;padding:8px 16px;background:#eee;font-size:16px;min-height:52px;min-width:52px}.pbtn.on{background:#ff8a3d;color:#fff}
 .pev{padding-left:18px;margin:6px 0}.pev li{margin-bottom:10px}
 .cav{background:#fff4e5;border-left:5px solid #f59e0b;padding:8px 12px;border-radius:10px;margin:10px 0}
 
@@ -126,7 +126,7 @@ body{background:#ffe9a8;color:#3b3350}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 
 #stages{display:flex;gap:8px;width:100%;max-width:460px}
-.stg{flex:1;height:46px;border:0;border-radius:23px;background:#fffc;font-size:22px;font-weight:bold;box-shadow:0 3px 0 #0002;color:#3b3350}
+.stg{flex:1;height:56px;min-width:50px;border:0;border-radius:23px;background:#fffc;font-size:22px;font-weight:bold;box-shadow:0 3px 0 #0002;color:#3b3350}
 .stg.on{background:#ff8a3d;color:#fff}.stg.lock{opacity:.65}.stg small{font-size:13px;margin-left:3px}
 .stg.shk{animation:wob .4s}
 @keyframes wob{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
@@ -154,6 +154,10 @@ body{background:#ffe9a8;color:#3b3350}
 .mc.no{animation:wob .35s}
 #gend{position:absolute;inset:0;z-index:8;background:#fffe;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 #gendem{font-size:100px}#glv{font-size:34px;letter-spacing:6px;color:#ff9500;font-weight:bold}#gmsg{font-size:20px;font-weight:bold;min-height:26px}
+#mission{width:100%;max-width:460px;min-height:56px;border:0;border-radius:28px;background:#fff;font-size:19px;font-weight:bold;color:#3b3350;box-shadow:0 5px 0 #0003;padding:6px 14px}
+#mission:active{transform:translateY(3px)}
+#mission.done{background:#d9f7c9}
+#swhint{font-size:14px;font-weight:bold;color:#6b5b8f;pointer-events:none}
 </style>
 </head>
 <body>
@@ -161,6 +165,8 @@ body{background:#ffe9a8;color:#3b3350}
 <div id="home" class="scr">
   <h1>🌈 つくろう あそぼう</h1>
   <div id="stages"></div>
+  <button id="mission"></button>
+  <div id="swhint">← スワイプで ステージを かえられるよ →</div>
   <div id="cards">
     <button class="card k1" data-go="draw"><span>🎨</span>おえかき</button>
     <button class="card k2" data-go="stamp"><span>🐘</span>スタンプ</button>
@@ -296,7 +302,7 @@ $('homeBtn').addEventListener('click',function(){go('home')});
 $('muteBtn').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊'});
 
 /* soft break reminder (15 min) */
-function armRest(){setTimeout(function(){$('rest').classList.remove('hide')},15*60*1000)}
+function armRest(){setTimeout(function(){if(curScr==='parent'||!$('limit').classList.contains('hide')){armRest();return}$('rest').classList.remove('hide')},15*60*1000)}
 $('restOk').addEventListener('click',function(){$('rest').classList.add('hide');armRest()});
 armRest();
 
@@ -679,7 +685,7 @@ function bubInit(){
    9. 学術根拠にもとづく追加機能 (research-informed features)
    ===================================================================== */
 var SET={limit:30,voice:true};
-try{var _s=JSON.parse(localStorage.getItem('zset')||'null');if(_s){SET.limit=(_s.limit===0||_s.limit>0)?_s.limit:30;SET.voice=_s.voice!==false}}catch(e){}
+try{var _s=JSON.parse(localStorage.getItem('zset')||'null');if(_s){SET.limit=(_s.limit===0||_s.limit>0)?_s.limit:30;SET.voice=_s.voice!==false;SET.all=!!_s.all}}catch(e){}
 function saveSet(){try{localStorage.setItem('zset',JSON.stringify(SET))}catch(e){}}
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 var PLAY={d:today(),s:0,x:0};
@@ -872,35 +878,35 @@ setInterval(function(){
 
 /* ---- parent corner ---- */
 var TIPS=[
- ['🎨 おえかき','「なにを かいたの？」(뭘 그렸어?) 「どんな いろが すき？」(어떤 색이 좋아?)','おおきな かみに クレヨンで かいてみよう (큰 종이에 크레용으로 그려 보기)'],
- ['🐘 スタンプ','「だれが いるの？ どこに いるの？」(누가 있어? 어디에 있어?) 「このあと どうなるのかな？」(이다음엔 어떻게 될까?)','おもちゃで おなじ ばめんを ごっこあそび (장난감으로 같은 장면 소꿉놀이)'],
- ['🎵 おんがく','「たかい おと？ ひくい おと？」(높은 소리? 낮은 소리?) 👂まねっこ：「よく きいて、おなじ じゅんばんで」(잘 듣고 같은 순서로)','なべと おたまで リズムあそび (냄비와 국자로 리듬 놀이)'],
- ['🦁 へんてこ','「この どうぶつの なまえは？」(이 동물 이름은?) 「なにを たべるのかな？ どんな こえ？」(뭘 먹을까? 어떤 소리?)','へんな どうぶつを じぶんで えに かいてみよう (이상한 동물을 직접 그려 보기)'],
- ['🖍️ ぬりえ','「これは なにいろ？」(이건 무슨 색?) 「おなじ いろの ものを さがそう」(같은 색 물건 찾기)','おうちの なかで 「あか」を さがすゲーム (집 안에서 빨간색 찾기)'],
- ['🧱 ブロック','「いくつ つんだ？ いっしょに かぞえよう」(몇 개? 같이 세자) 「うえ・した・となり」の ことばを つかおう(위·아래·옆) 🎯「おてほんと おなじ かな？」','ほんものの つみきで おなじ かたちを つくろう (진짜 블록으로 같은 모양 만들기)'],
- ['🧪 いろまぜ','🎯「あかと きいろを まぜたら？」(섞으면?) → まず よそう、それから ためす (먼저 예상, 그다음 확인) 「どうして そうなったと おもう？」','みずと えのぐで ほんものの いろまぜ (물감으로 진짜 색 섞기)'],
- ['🫧 しゃぼんだま','「いくつ われたかな？」(몇 개 터졌어?) 「おおきい？ ちいさい？」(큰 거? 작은 거?)','おそとで ほんものの しゃぼんだま (밖에서 진짜 비눗방울)']
+ ['🎨 おえかき','「なにを かいたの？」 「どんな いろが すき？」','おおきな かみに クレヨンで かいてみよう'],
+ ['🐘 スタンプ','「だれが いるの？ どこに いるの？」 「このあと どうなるのかな？」','おもちゃで おなじ ばめんを ごっこあそび'],
+ ['🎵 おんがく','「たかい おと？ ひくい おと？」 👂まねっこ：「よく きいて、おなじ じゅんばんで」','なべと おたまで リズムあそび'],
+ ['🦁 へんてこ','「この どうぶつの なまえは？」 「なにを たべるのかな？ どんな こえ？」','へんな どうぶつを じぶんで えに かいてみよう'],
+ ['🖍️ ぬりえ','「これは なにいろ？」 「おなじ いろの ものを さがそう」','おうちの なかで 「あか」を さがすゲーム'],
+ ['🧱 ブロック','「いくつ つんだ？ いっしょに かぞえよう」 「うえ・した・となり」の ことばを つかおう 🎯「おてほんと おなじ かな？」','ほんものの つみきで おなじ かたちを つくろう'],
+ ['🧪 いろまぜ','🎯「あかと きいろを まぜたら？」 → まず よそう、それから ためす 「どうして そうなったと おもう？」','みずと えのぐで ほんものの いろまぜ'],
+ ['🫧 しゃぼんだま','「いくつ われたかな？」 「おおきい？ ちいさい？」','おそとで ほんものの しゃぼんだま']
 ];
 var EV=[
- '<b>Hirsh-Pasek 외 (2015, Psychological Science in the Public Interest)</b> — 학습에 도움이 되는 앱의 네 가지 원칙: ① 능동적(minds-on) 참여 ② 몰입(방해 요소 최소) ③ 의미(아이의 경험과 연결) ④ 사회적 상호작용. → 점수·광고·경쟁 없이 아이가 고르고 만들게 하고, 작품 갤러리(의미)와 이 보호자 코너(상호작용)를 두었습니다.',
- '<b>Lillard &amp; Peterson (2011, Pediatrics)</b> — 4세 아이가 빠른 전개의 만화를 9분 본 뒤 실행기능(주의·자기통제 등) 검사에서 더 낮았고, 그림 그리기나 느린 프로그램은 비슷한 수준이었습니다(즉각적·단기 효과만 확인). → 타이머·점수·번쩍임 없이 아이 속도로 진행합니다.',
- '<b>Lillard 외 (2013, Psychological Bulletin)</b> — 가상놀이 연구 150여 편 검토: 창의성·지능·문제해결을 높인다는 좋은 증거는 부족했고, 언어·이야기·사회성·자기조절에는 일부 증거가 있었습니다. 선택의 자유, 실제 사물 다루기, 어른의 적절한 안내가 중요한 요소로 거론됩니다. → 이 앱은 "창의력이 올라간다"를 약속하지 않고, 자유 선택·낱말 말하기·어른과 대화할 기회를 제공합니다.',
- '<b>Verdine 외 (2013, Child Development)</b> — 3세 100여 명에서 블록 구조를 따라 만드는 능력이 초기 수학 능력과 관련(상관관계, 인과 입증은 아님). → ブロック의 🎯 おてほん(따라 만들기)과 위·아래·옆 같은 공간 낱말.',
- '<b>밴더빌트대 종단연구 (517명, 4~11세)</b> — 취학 전의 패턴 알기·수량 비교·물건 세기가 5학년 수학 성취를 가장 잘 예측한 기술에 속했습니다. → 블록 숫자 세기(🔢)와 색 패턴(あか・あお・あか・あお).',
- '<b>AAP (2016) · WHO (2019)</b> — 2~5세는 하루 1시간 이내의 고품질 화면 사용, 보호자와 함께 보며 현실과 연결하기 권고(WHO는 2~4세 좌식 화면 1시간 이내, 적을수록 좋음). → 하루 사용시간 제한(기본 30분)·15분 휴식 화면, 낱말 말하기·대화 질문, "おうちで やってみよう" 실제 놀이 제안.',
- '<b>Gu 외 (2019)</b> — 개방형 놀이 조건에서 더 다양하고 독창적인 반응이 나타났다고 보고(연구 엄격성은 낮은 편으로 평가됨). → 정답이 없는 자유 놀이(그리기·스탬프·블록·비눗방울)를 중심에 두었습니다.',
- '<b>Joan Ganz Cooney Center 공동놀이 앱 설계 지침</b> — 보호자용 대화 시작 문장, 오프라인 확장 활동 제안(설계 지침이며 효과를 입증한 연구는 아님). → 아래 "ことばかけ/おうちで" 목록.'
+ '<b>Hirsh-Pasek ほか (2015)</b> — 学びに役立つアプリの4つの原則: ①自分から考える参加 ②集中を邪魔しない ③子どもの経験とつながる意味 ④人とのやりとり。→ 点数・広告・競争なしで、自分で選んで作れるようにし、作品ギャラリーとこの保護者コーナーを置きました。',
+ '<b>Lillard &amp; Peterson (2011)</b> — 4歳児が速い展開のアニメを9分見たあと、注意や自己コントロールの課題で低くなり、お絵かきやゆっくりした番組では同程度でした(短期的な効果のみ)。→ タイマー・点数・強い点滅なしで、子どものペースで進みます。',
+ '<b>Lillard ほか (2013)</b> — ごっこ遊び研究150本以上の検討では、創造性や知能を高める確かな証拠は不足し、言葉・物語・社会性・自己調整には一部の証拠がありました。→ このアプリは「創造力が上がる」と約束せず、自由な選択・言葉・大人との会話の機会を用意します。',
+ '<b>Verdine ほか (2013)</b> — 3歳児100人以上で、ブロックの形をまねる力と初期の算数の力に関連がありました(相関であり、因果の証明ではありません)。→ ブロックの🎯おてほんと、うえ・した・となりなどの空間ことば。',
+ '<b>Vanderbilt大学の縦断研究 (517人、4〜11歳)</b> — 就学前のパターン・数量の比較・数える力が、後の算数の成績をよく予測しました。→ ブロックの数かぞえ(🔢)と色パターン。',
+ '<b>AAP (2016)・WHO (2019)</b> — 2〜5歳は質のよい画面時間を1日1時間以内にし、大人と一緒に見て実生活とつなげることが勧められています。→ 1日の時間制限(初期30分)・15分の休憩画面・ことばかけ・おうちでの実遊びの提案。',
+ '<b>Gu ほか (2019)</b> — 自由度の高い遊びの条件で、より多様な反応が見られたと報告されています(研究の厳密さは低めと評価)。→ 正解のない自由遊び(おえかき・スタンプ・ブロック・しゃぼんだま)を中心に置きました。',
+ '<b>Joan Ganz Cooney Center の共同遊び設計指針</b> — 保護者向けの会話のきっかけや、画面の外へ広げる活動の提案(指針であり、効果を証明した研究ではありません)。→ 下の「ことばかけ・おうちで」一覧。'
 ];
 function parentInit(){
-  var mins=Math.floor(PLAY.s/60),h='<div class="pwrap"><h2>👪 おうちのひとへ</h2><p class="pn">보호자 코너 — 아이 화면에서는 2초 길게 눌러야 열립니다.</p>';
-  h+='<div class="pcard"><h3>설정</h3><p>오늘 놀이 시간: <b style="display:inline">'+mins+'분</b></p><p>하루 시간 제한</p><div class="prow">';
-  [20,30,45,60,0].forEach(function(m){h+='<button class="pbtn'+(SET.limit===m?' on':'')+'" data-act="lim" data-v="'+m+'">'+(m?m+'분':'제한 없음')+'</button>'});
-  h+='</div><p>일본어 낱말 읽어주기(음성)</p><div class="prow"><button class="pbtn'+(SET.voice?' on':'')+'" data-act="voice" data-v="1">켜기</button><button class="pbtn'+(SET.voice?'':' on')+'" data-act="voice" data-v="0">끄기</button></div>';
-  h+='<p>모든 단계(2~4) 바로 열기 <span style="color:#777">(기본: ⭐ 3/12/25개로 단계 열림)</span></p><div class="prow"><button class="pbtn'+(SET.all?' on':'')+'" data-act="unl" data-v="1">모두 열기</button><button class="pbtn'+(SET.all?'':' on')+'" data-act="unl" data-v="0">⭐로 열기</button></div>';h+=statsHtml();h+='<p>저장된 작품: '+loadGal().length+'개</p><div class="prow"><button class="pbtn" data-act="wipe">작품 모두 삭제 (두 번 누르기)</button></div></div>';
-  h+='<div class="cav"><b style="display:inline">먼저 알아 두세요.</b> 이 앱이 지능이나 창의력을 직접 높인다는 증거는 없습니다. 아래 연구는 "설계 원칙"의 근거이고, 상당수가 상관관계이거나 단기 효과이며 연구마다 한계가 있습니다. 화면 놀이는 하루 1시간 이내로, 가능하면 아이와 함께 하고 실제 놀이와 번갈아 해 주세요.</div>';
-  h+='<h3 style="margin-top:14px">놀이별 ことばかけ · おうちで</h3>';
+  var mins=Math.floor(PLAY.s/60),h='<div class="pwrap"><h2>👪 おうちのひとへ</h2><p class="pn">保護者コーナー — 子どもの画面からは2秒長押しで開きます。</p>';
+  h+='<div class="pcard"><h3>設定</h3><p>今日のあそび時間: <b style="display:inline">'+mins+'分</b></p><p>1日の時間制限</p><div class="prow">';
+  [20,30,45,60,0].forEach(function(m){h+='<button class="pbtn'+(SET.limit===m?' on':'')+'" data-act="lim" data-v="'+m+'">'+(m?m+'分':'制限なし')+'</button>'});
+  h+='</div><p>日本語のことば読み上げ(音声)</p><div class="prow"><button class="pbtn'+(SET.voice?' on':'')+'" data-act="voice" data-v="1">オン</button><button class="pbtn'+(SET.voice?'':' on')+'" data-act="voice" data-v="0">オフ</button></div>';
+  h+='<p>すべてのステージ(2〜5)をすぐ開く <span style="color:#777">(通常は ⭐ 3/12/25/40個で開きます)</span></p><div class="prow"><button class="pbtn'+(SET.all?' on':'')+'" data-act="unl" data-v="1">すべて開く</button><button class="pbtn'+(SET.all?'':' on')+'" data-act="unl" data-v="0">⭐で開く</button></div>';h+=statsHtml();h+='<p>保存した作品: '+loadGal().length+'点</p><div class="prow"><button class="pbtn" data-act="wipe">作品をすべて削除(2回押す)</button></div></div>';
+  h+='<div class="cav"><b style="display:inline">はじめにお読みください。</b> このアプリが知能や創造力を直接高めるという証拠はありません。下の研究は設計の考え方の根拠で、多くは相関や短期的な効果であり、それぞれ限界があります。画面あそびは1日1時間以内を目安に、できればお子さんと一緒に、実際の遊びと交代で楽しんでください。</div>';
+  h+='<h3 style="margin-top:14px">あそび別 ことばかけ・おうちで</h3>';
   TIPS.forEach(function(t){h+='<div class="pcard"><h3>'+t[0]+'</h3><p><b>ことばかけ</b>'+t[1]+'</p><p><b>おうちで</b>'+t[2]+'</p></div>'});
-  h+='<h3 style="margin-top:14px">설계 근거 (참고 문헌)</h3><ul class="pev">';
+  h+='<h3 style="margin-top:14px">設計の根拠(参考文献)</h3><ul class="pev">';
   EV.forEach(function(x){h+='<li>'+x+'</li>'});
   h+='</ul></div>';
   $('parent').innerHTML=h;
@@ -914,14 +920,14 @@ $('parent').addEventListener('click',function(e){
   else if(a==='unl'){SET.all=!!v;saveSet();parentInit();renderHome()}
   else if(a==='wipe'){
     if(wipeArm){try{localStorage.removeItem('zgal')}catch(_){}wipeArm=false;parentInit()}
-    else{wipeArm=true;b.textContent='정말 삭제? 한 번 더';setTimeout(function(){wipeArm=false},2500)}
+    else{wipeArm=true;b.textContent='本当に削除? もう一度';setTimeout(function(){wipeArm=false},2500)}
   }
 });
 
 
 /* ---- v4: stars, confetti, stats, share, wake lock, icon ---- */
 var ST=0;try{ST=parseInt(localStorage.getItem('zstar')||'0',10)||0}catch(e){}
-function updStars(){$('stars').textContent='⭐ '+ST;$('stars').classList.toggle('hide',curScr!=='home')}
+function updStars(){$('stars').textContent=(ST>=60?'👑':ST>=40?'🌈':ST>=25?'🌳':ST>=12?'🌷':ST>=3?'🌱':'⭐')+' ⭐ '+ST;$('stars').classList.toggle('hide',curScr!=='home')}
 function addStar(){ST++;try{localStorage.setItem('zstar',String(ST))}catch(e){}updStars();
   if(ST%5===0){confetti(40);[0,2,4,5,7,9].forEach(function(k,j){setTimeout(function(){note(k,'triangle',.28)},j*90)})}}
 function confetti(n){
@@ -952,10 +958,10 @@ function noteDay(){try{var a=JSON.parse(localStorage.getItem('zdays')||'[]');if(
 setInterval(function(){if(!document.hidden&&curScr!=='parent'&&curScr!=='home')noteDay()},15000);
 function statsHtml(){
   var m=PLAY.m||{},keys=Object.keys(m).filter(function(k){return k!=='parent'&&m[k]>=10}).sort(function(a,b){return m[b]-m[a]}),mx=keys.length?m[keys[0]]:1;
-  var h='<p>누적 ⭐ 보상: <b style="display:inline">'+ST+'개</b>';
-  try{var d=JSON.parse(localStorage.getItem('zdays')||'[]');h+=' · 놀이한 날(최근 60일): <b style="display:inline">'+d.length+'일</b>'}catch(e){}
+  var h='<p>これまでの ⭐: <b style="display:inline">'+ST+'個</b>';
+  try{var d=JSON.parse(localStorage.getItem('zdays')||'[]');h+=' ・あそんだ日(直近60日): <b style="display:inline">'+d.length+'日</b>'}catch(e){}
   h+='</p>';
-  if(keys.length){h+='<p>오늘 놀이별 시간</p>';keys.forEach(function(k){h+='<div class="pstat"><span style="width:64px">'+(MN[k]||k)+'</span><i style="width:'+Math.max(6,Math.round(m[k]/mx*150))+'px"></i><span>'+Math.max(1,Math.round(m[k]/60))+'분</span></div>'})}
+  if(keys.length){h+='<p>今日のあそび別時間</p>';keys.forEach(function(k){h+='<div class="pstat"><span style="width:64px">'+(MN[k]||k)+'</span><i style="width:'+Math.max(6,Math.round(m[k]/mx*150))+'px"></i><span>'+Math.max(1,Math.round(m[k]/60))+'分</span></div>'})}
   return h;
 }
 
@@ -1054,20 +1060,37 @@ var GM={
    return mk(m[0]+'と '+m[2]+'を まぜると なにいろ？','まぜると？','<span style="display:flex;align-items:center;gap:8px">'+dotH(m[1],56)+'<b style="font-size:40px">➕</b>'+dotH(m[3],56)+'</span>',dotH(m[5]),w.map(function(r){return dotH(r[1])}),m[4])}},
  shop:{em:'🛒',name:'おかいもの',r:5,gen:function(lv){var N=[1+rnd(3),1+rnd(5),2+rnd(6)][lv-1],f=pick(FR);return {type:'t',n:N,e:f[0],say:f[1]+'を '+NW[N]+'こ ください','text':f[1]+'を '+N+'こ','show':'🧺 <b id="gcnt">0</b> / '+N,m:Math.max(6,N+3)}}},
  story:{em:'📖',name:'おはなし',r:3,gen:function(lv){var S3=[['🫘','🌱','🌻'],['🥚','🐣','🐥'],['☁️','🌧️','🌈'],['🌾','🍞','🥪'],['🌅','☀️','🌙']],S4=[['🫘','🌱','🌿','🌻'],['🥚','🐣','🐥','🐔'],['🌾','🍞','🥪','😋']],s=pick(lv===3?S4:S3);
-   var it=s.map(function(x,i){return {h:'<span style="font-size:60px">'+x+'</span>',key:i}});return {type:'o',say:'おはなしの じゅんばんに さわろう','text':'はじめは どれ？','show':'📖',items:shfl(it),cols:lv===3?2:3}}}
+   var it=s.map(function(x,i){return {h:'<span style="font-size:60px">'+x+'</span>',key:i}});return {type:'o',say:'おはなしの じゅんばんに さわろう','text':'はじめは どれ？','show':'📖',items:shfl(it),cols:lv===3?2:3}}},
+ season:{em:'🌸',name:'きせつ',r:5,gen:function(lv){var P=[['はる','🌸'],['なつ','🌻'],['あき','🍁'],['ふゆ','⛄']],n=[2,3,4][lv-1],t=pick(P),w=samp(P.filter(function(x){return x!==t}),n-1);
+   return mk(t[0]+'は どれかな？',t[0]+'は どれ？','<span style="font-size:72px">🗓️</span>',t[1],w.map(function(x){return x[1]}),t[0])}},
+ body:{em:'🖐️',name:'からだ',r:5,gen:function(lv){var P=[['め','👁️'],['みみ','👂'],['はな','👃'],['くち','👄'],['て','🖐️'],['あし','🦶']],n=[2,3,4][lv-1],t=pick(P),w=samp(P.filter(function(x){return x!==t}),n-1);
+   return mk(t[0]+'は どれかな？ じぶんの '+t[0]+'も さわってみよう',t[0]+'は どれ？','<span style="font-size:72px">🙂</span>',t[1],w.map(function(x){return x[1]}),t[0])}},
+ feeling:{em:'😊',name:'きもち',r:5,gen:function(lv){var P=[['うれしい','😊'],['かなしい','😢'],['おこってる','😠'],['ねむい','😴'],['びっくり','😲']],n=[2,3,4][lv-1],t=pick(P),w=samp(P.filter(function(x){return x!==t}),n-1);
+   return mk(t[0]+' かおは どれかな？',t[0]+' かおは？','<span style="font-size:72px">💭</span>',t[1],w.map(function(x){return x[1]}),t[0])}},
+ habitat:{em:'🏡',name:'おうちはどこ',r:5,gen:function(lv){var P=[['さかな','🐟','🌊','うみ'],['とり','🐦','🌳','き'],['うさぎ','🐰','🌿','くさ'],['はち','🐝','🌸','おはな'],['かえる','🐸','💧','みず']],n=[2,3,4][lv-1],t=pick(P),w=samp(P.filter(function(x){return x!==t}),n-1);
+   return mk(t[0]+'の おうちは どこかな？','おうちは どこ？','<span style="font-size:80px">'+t[1]+'</span>',t[2],w.map(function(x){return x[2]}),t[3])}},
+ direction:{em:'🧭',name:'むき',r:5,gen:function(lv){var P=[['うえ','⬆️'],['した','⬇️'],['ひだり','⬅️'],['みぎ','➡️']],n=[2,3,4][lv-1],t=pick(P),w=samp(P.filter(function(x){return x!==t}),n-1);
+   return mk(t[0]+'を むいてるのは どれかな？',t[0]+'は どれ？','<span style="font-size:72px">🧭</span>',t[1],w.map(function(x){return x[1]}),t[0])}},
+ dayorder:{em:'🌅',name:'いちにち',r:3,gen:function(lv){var P=[['🌅','あさ'],['☀️','ひる'],['🌇','ゆうがた'],['🌙','よる']],it=P.slice(0,lv===1?3:4).map(function(x,i){return {h:'<span style="font-size:60px">'+x[0]+'</span>',key:i,s:x[1]}});
+   return {type:'o',say:'あさから じゅんばんに さわろう','text':'あさは どれ？','show':'🕐',items:shfl(it),cols:lv===1?3:2}}},
+ pairfood:{em:'🥛',name:'なかよし',r:5,gen:function(lv){var P=[['うし','🐄','🥛','ぎゅうにゅう'],['にわとり','🐔','🥚','たまご'],['はち','🐝','🍯','はちみつ'],['ぶどう','🍇','🧃','ジュース']],n=[2,3,4][lv-1],t=pick(P),w=samp(P.filter(function(x){return x!==t}),n-1);
+   return mk(t[0]+'の なかよしは どれかな？','なかよしは どれ？','<span style="font-size:80px">'+t[1]+'</span>',t[2],w.map(function(x){return x[2]}),t[3])}},
+ instrument:{em:'🎹',name:'がっき',r:5,gen:function(lv){var P=[['ピアノ','🎹'],['たいこ','🥁'],['ラッパ','🎺'],['ギター','🎸'],['バイオリン','🎻']],n=[2,3,4][lv-1],t=pick(P),w=samp(P.filter(function(x){return x!==t}),n-1);
+   return mk(t[0]+'は どれかな？',t[0]+'は どれ？','<span style="font-size:72px">🎵</span>',t[1],w.map(function(x){return x[1]}),t[0])}}
 };
 var S1=['draw','stamp','music','mix','color','block','ink','bubble'];
 var STAGES=[
  {n:'つくる',l:S1},
  {n:'きづく',l:['color','shape','count','animal','same','size','sort','balloon']},
  {n:'おぼえる',l:['pattern','more','hira','memory','odd','numord','shadow','tone']},
- {n:'かんがえる',l:['add','sub','maze','sizeord','initial','mixq','shop','story']}
+ {n:'かんがえる',l:['add','sub','maze','sizeord','initial','mixq','shop','story']},
+ {n:'ぼうけん',l:['season','body','feeling','habitat','direction','dayorder','pairfood','instrument']}
 ];
-var THR=[0,3,12,25],KC=['k1','k2','k3','k4','k5','k6','k7','k8'],curStage=0,HOME1=$('cards').innerHTML;
+var THR=[0,3,12,25,40],KC=['k1','k2','k3','k4','k5','k6','k7','k8'],curStage=0,HOME1=$('cards').innerHTML;
 function stOpen(s){return !!SET.all||ST>=THR[s]}
-function nOpen(){var n=0;for(var i=0;i<4;i++)if(stOpen(i))n++;return n}
+function nOpen(){var n=0;for(var i=0;i<5;i++)if(stOpen(i))n++;return n}
 function renderHome(){
-  var t='';['1','2','3','4'].forEach(function(x,i){var o=stOpen(i);t+='<button class="stg'+(i===curStage?' on':'')+(o?'':' lock')+'" data-st="'+i+'">'+(o?['🌈','🔍','🧠','💡'][i]:'🔒')+(o?'':'<small>'+THR[i]+'⭐</small>')+'</button>'});
+  var t='';['1','2','3','4','5'].forEach(function(x,i){var o=stOpen(i);t+='<button class="stg'+(i===curStage?' on':'')+(o?'':' lock')+'" data-st="'+i+'">'+(o?['🌈','🔍','🧠','💡','🚀'][i]:'🔒')+(o?'':'<small>'+THR[i]+'⭐</small>')+'</button>'});
   $('stages').innerHTML=t;
   if(curStage===0)$('cards').innerHTML=HOME1;
   else{var h='';STAGES[curStage].l.forEach(function(id,i){var g=GM[id];h+='<button class="card '+KC[i]+'" data-game="'+id+'"><span>'+g.em+'</span>'+g.name+'</button>'});$('cards').innerHTML=h}
@@ -1176,9 +1199,59 @@ function endGame(){
 $('gAgain').addEventListener('click',function(){startGame(G.id)});
 $('gHome').addEventListener('click',function(){go('home')});
 var _go2=go;go=function(id){if(id!=='game'){gTok++}_go2(id);if(id==='home')renderHome()};
-TIPS.push(['🧩 ステージ 2〜4 ミニゲーム','しっぱいしても 「だいじょうぶ、もういちど」。 こたえを おしえず 「どれが ちかいかな？」と ヒントを だす (정답을 바로 알려주지 말고 힌트로 질문하기)','レベルは あそびかたに あわせて じどうで かわります (아이 수행에 맞춰 난이도 자동 조절: 2번 이하 실수 → 상승, 6번 이상 → 하락). せいかいの ことばを いっしょに いってみよう'])
-EV.push('<b>Wood, Bruner &amp; Ross (1976) — 스캐폴딩(비계) 개념</b> — 아이가 혼자 하기 어려운 과제를 어른(여기서는 앱)이 단계적으로 도와주며 점차 도움을 줄이는 방식. 이론·관찰 연구에서 나온 개념입니다. → 2~4단계 퀴즈의 자동 난이도 조절(★), 2번 틀리면 힌트로 정답 후보를 깜빡이게 함, 벌점·감점 없음.');
+TIPS.push(['🧩 ステージ 2〜5 ミニゲーム','しっぱいしても「だいじょうぶ、もういちど」。こたえを おしえず「どれが ちかいかな？」と ヒントを だす','レベルは あそびかたに あわせて じどうで かわります。せいかいの ことばを いっしょに いってみよう'])
+EV.push('<b>Wood, Bruner &amp; Ross (1976) — 足場かけ(スキャフォールディング)</b> — 子どもが一人では難しい課題を、大人(ここではアプリ)が段階的に助け、少しずつ手を離していく考え方。→ クイズの自動レベル調整(★)、2回まちがえるとヒント表示、減点なし。');
+
+/* ---- daily mission (new key only; old saves untouched) ---- */
+var MPOOL=[['draw','🎨','おえかき'],['stamp','🐘','スタンプ'],['music','🎵','おんがく'],['block','🧱','ブロック'],['bubble','🫧','しゃぼんだま'],['color','🖍️','ぬりえ']];
+function missionOf(){
+  var pool=MPOOL.slice();
+  for(var i=1;i<5;i++)if(stOpen(i))STAGES[i].l.forEach(function(id){pool.push([id,GM[id].em,GM[id].name,1])});
+  var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
+  return pool[seed%pool.length];
+}
+function missionDoneToday(){try{var m=JSON.parse(localStorage.getItem('zmission')||'null');return !!(m&&m.d===today())}catch(e){return false}}
+function renderMission(){
+  var m=missionOf(),b=$('mission');if(!b)return;
+  var done=missionDoneToday();
+  b.className=done?'done':'';b.id='mission';
+  b.textContent=done?('✅ きょうのミッション クリア！ '+m[1]+' '+m[2]):('🎯 きょうのミッション： '+m[1]+' '+m[2]+' で あそぼう');
+}
+function missionComplete(){
+  if(missionDoneToday())return;
+  try{localStorage.setItem('zmission',JSON.stringify({d:today()}))}catch(e){}
+  confetti(36);say('きょうのミッション クリア');addStar();renderMission();
+}
+$('mission').addEventListener('click',function(){
+  var m=missionOf();note(4,'sine',.2);
+  if(m[3])startGame(m[0]);else go(m[0]);
+});
+var _endGame=endGame;endGame=function(){_endGame();missionComplete()};
+var _pushGal=pushGal;pushGal=function(c){_pushGal(c);missionComplete()};
+var _renderHome=renderHome;renderHome=function(){_renderHome();renderMission();updStars()};
+
+/* ---- swipe: home stage change + gallery close ---- */
+var swX=null,swY=null,swSuppress=0;
+$('home').addEventListener('pointerdown',function(e){swX=e.clientX;swY=e.clientY});
+$('home').addEventListener('pointerup',function(e){
+  if(swX===null)return;var dx=e.clientX-swX,dy=e.clientY-swY;swX=null;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.4)return;
+  var nx=curStage+(dx<0?1:-1);
+  if(nx<0||nx>4)return;
+  swSuppress=Date.now()+350;
+  if(!stOpen(nx)){say('ほしを あつめよう');note(0,'sine',.2);return}
+  curStage=nx;note(nx+2,'sine',.2);renderHome();
+});
+var _cardsClick=null;
+$('cards').addEventListener('click',function(e){if(Date.now()<swSuppress){e.stopPropagation();e.preventDefault()}},true);
+var gvY=null;
+$('gview').addEventListener('pointerdown',function(e){gvY=e.clientY});
+$('gview').addEventListener('pointerup',function(e){
+  if(gvY===null)return;var dy=e.clientY-gvY;gvY=null;
+  if(dy>90)$('gview').classList.add('hide');
+});
 renderHome();
+
 
 })();
 </script>
