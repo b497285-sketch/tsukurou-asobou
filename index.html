@@ -292,6 +292,7 @@ function go(id){
   $('galBtn').classList.toggle('hide',id!=='home');$('parentBtn').classList.toggle('hide',id!=='home');
   $('saveBtn').classList.toggle('hide',['draw','stamp','mix','color'].indexOf(id)<0);
   if(id!=='music'&&echo)echoOff();
+  if(id==='music')padHeard={}; /* fresh visit: each animal may be named once */
   stopSay();
   if(id==='draw')drawInit();if(id==='stamp')stampInit();if(id==='mix')mixInit();
   if(id==='color')colorInit();if(id==='block')blockInit();if(id==='ink')inkInit();if(id==='bubble')bubInit();
@@ -405,6 +406,21 @@ function stampInit(){
 var PADS=['🐶','🐱','🐰','🐻','🐸','🐥','🦊','🐷'],PCOL=['#ff7a59','#ffb02e','#ffd60a','#7ed957','#34c9a0','#3aa0ff','#8c7bff','#ff6fae'];
 var WAVE=['triangle','sine','triangle','sine','square','triangle','sine','triangle'];
 var rec=false,seq=[],t0=0,playing=false;
+/* Animal names are NOT spoken over the tone on every tap (that chops up
+   the melody). Only the first tap on a pad in a visit, and only if the
+   child then pauses (exploring, not playing), speaks 「○○の おと」
+   after the note has decayed. Never while recording or in echo game. */
+var padHeard={},padNameTimer=null;
+function padNameCancel(){if(padNameTimer){clearTimeout(padNameTimer);padNameTimer=null}}
+function padNameLater(i){
+  padNameCancel();
+  if(padHeard[i]||echo||rec||playing||muted)return;
+  padNameTimer=setTimeout(function(){
+    padNameTimer=null;
+    if(curScr!=='music'||echo||rec||playing||padHeard[i])return;
+    padHeard[i]=1;say(PN[i]+'の おと','music');
+  },650);
+}
 (function(){
   var box=$('pads');
   PADS.forEach(function(em,i){
@@ -419,14 +435,15 @@ function hitPad(i,b,fromUser){
   var r=b.getBoundingClientRect(),n=document.createElement('div');n.className='note';n.textContent=['♪','♫','♬'][rnd(3)];
   n.style.left=(r.left+r.width/2-10+rnd(40)-20)+'px';n.style.top=(r.top+r.height/2-20)+'px';document.body.appendChild(n);
   setTimeout(function(){n.remove()},1000);
-  if(fromUser){say(PN[i],'music');if(rec){if(!seq.length)t0=Date.now();if(seq.length<48)seq.push({i:i,t:Date.now()-t0})}if(echo)echoInput(i)}
+  padNameCancel(); /* any next note means a melody is playing: stay quiet */
+  if(fromUser){padNameLater(i);if(rec){if(!seq.length)t0=Date.now();if(seq.length<48)seq.push({i:i,t:Date.now()-t0})}if(echo)echoInput(i)}
 }
 $('mRec').addEventListener('click',function(){
-  if(echo)echoOff();rec=!rec;this.textContent=rec?'⏹️':'🔴';if(rec){seq=[]}
+  padNameCancel();if(echo)echoOff();rec=!rec;this.textContent=rec?'⏹️':'🔴';if(rec){seq=[]}
   note(rec?5:2,'sine',.2);
 });
 $('mPlay').addEventListener('click',function(){
-  if(echo)echoOff();if(playing||!seq.length)return;rec=false;$('mRec').textContent='🔴';playing=true;
+  padNameCancel();if(echo)echoOff();if(playing||!seq.length)return;rec=false;$('mRec').textContent='🔴';playing=true;
   var pads=qa('.pad'),last=0;
   seq.forEach(function(s){setTimeout(function(){hitPad(s.i,pads[s.i],false)},s.t);last=Math.max(last,s.t)});
   setTimeout(function(){playing=false},last+500);
@@ -694,7 +711,7 @@ function savePlay(){try{localStorage.setItem('zplay',JSON.stringify(PLAY))}catch
 
 /* ---- voice: Japanese speech, tuned per context ----
    rate/pitch/volume by kind: single words slow+clear, questions natural,
-   praise bright, counting slowest, music soft under the piano note,
+   praise bright, counting slowest, music name only after the note decays,
    story gentle, parent corner adult pace. */
 var VPROF={
   word:  {rate:.82,pitch:1.12,vol:.95}, /* vocabulary: color/stamp/animal names */
@@ -703,7 +720,7 @@ var VPROF={
   math:  {rate:.82,pitch:1.10,vol:1},   /* counting/add/sub question */
   count: {rate:.78,pitch:1.18,vol:1},   /* counting aloud, one number at a time */
   praise:{rate:.95,pitch:1.28,vol:1},   /* せいかい / やったね */
-  music: {rate:.90,pitch:1.05,vol:.5},  /* animal name over piano tone */
+  music: {rate:.85,pitch:1.10,vol:.9},  /* 「○○の おと」 after the note, gentle */
   story: {rate:.80,pitch:1.10,vol:.95}, /* story / day order */
   info:  {rate:.88,pitch:1.10,vol:.95}, /* saved / locked / goal */
   parent:{rate:.92,pitch:1.00,vol:.9}   /* parent corner: adult, clear */
@@ -742,7 +759,7 @@ function sayText(t,kind){
   if(kind==='praise'&&!/[！!。]$/.test(t))t+='！';
   return t;
 }
-function stopSay(){_vTok++;_vCur=null;_vPend=null;try{window.speechSynthesis.cancel()}catch(e){}}
+function stopSay(){padNameCancel();_vTok++;_vCur=null;_vPend=null;try{window.speechSynthesis.cancel()}catch(e){}}
 function _speak(t,kind){
   var s=window.speechSynthesis,p=VPROF[kind]||VPROF.ask,tok=++_vTok;
   var u=new SpeechSynthesisUtterance(t);
@@ -783,7 +800,6 @@ function askKind(id){
   if(['count','add','sub','more','numord','balloon','shop'].indexOf(id)>=0)return 'math';
   if(id==='hira'||id==='initial')return 'kana';
   if(id==='story'||id==='dayorder')return 'story';
-  if(id==='tone'||id==='instrument')return 'music';
   return 'ask';
 }
 function ansKind(id){
@@ -864,7 +880,7 @@ function echoRound(){
   for(var k=0;k<echoN;k++)echoSeq.push(rnd(pool));
   echoPos=0;echoPlay(my);
 }
-function echoStart(){echo=true;rec=false;$('mRec').textContent='🔴';echoN=2;echoWin=0;echoMiss=0;echoRound()}
+function echoStart(){padNameCancel();echo=true;rec=false;$('mRec').textContent='🔴';echoN=2;echoWin=0;echoMiss=0;echoRound()}
 function echoInput(i){
   if(echoBusy)return;
   var my=echoTok;
